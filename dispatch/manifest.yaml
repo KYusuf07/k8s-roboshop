@@ -1,0 +1,56 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: dispatch
+  namespace: roboshop
+type: Opaque
+data:
+  AMQP_USER: cm9ib3Nob3AK
+  AMQP_PASS: cm9ib3Nob3AxMjMK
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dispatch
+  namespace: roboshop
+data:
+  AMQP_HOST: "rabbitmq"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dispatch
+  namespace: roboshop
+  labels:
+    project: roboshop
+    component: dispatch
+    tier: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      project: roboshop
+      component: dispatch
+      tier: backend
+  template:
+    metadata:
+      labels:
+        project: roboshop
+        component: dispatch
+        tier: backend
+    spec:
+      containers:
+      - name: dispatch
+        image: yusufkatike/dispatch:1.0.0
+        envFrom:
+        - configMapRef:
+            name: dispatch
+        - secretRef:
+            name: dispatch
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "75m"
+            memory: "128Mi"
