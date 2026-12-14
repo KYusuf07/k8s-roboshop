@@ -42,7 +42,7 @@ spec:
     spec:
       containers:
       - name: shipping
-        image: yusufkatike/cart:1.0.0/shipping:1.0.0
+        image: yusufkatike/shipping:1.0.0
         envFrom:
         - configMapRef:
             name: shipping
